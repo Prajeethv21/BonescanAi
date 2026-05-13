@@ -2,14 +2,9 @@
 *.md
 !/README.md
 
-# Datasets and archives
-bt_densenet_data/
-BTXRD/
-btxrd-v2.1/
-prepared_dataset/
-compressed/
-compressed.zip
-classification.xlsx
+# Generated uploads and reports
+project_codes/static/uploads/
+project_codes/static/reports/
 
 # Python cache
 __pycache__/
