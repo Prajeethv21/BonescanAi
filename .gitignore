@@ -1,0 +1,16 @@
+# Ignore markdown docs except root README
+*.md
+!/README.md
+
+# Datasets and archives
+bt_densenet_data/
+BTXRD/
+btxrd-v2.1/
+prepared_dataset/
+compressed/
+compressed.zip
+classification.xlsx
+
+# Python cache
+__pycache__/
+*.pyc

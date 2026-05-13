@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>BoneScan AI - Advanced Bone Tumor Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-animations-advanced.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/professional-medical-icons.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/target-cursor.css') }}">
+</head>
+<body>
+  <!-- Medical Background Animations -->
+  <div class="medical-bg-animation" id="medicalBg">
+    <!-- Medical Emoji Particles -->
+    <div class="float-object float-small" style="left: 10%; top: 15%; animation: spiral-in 18s ease-in-out infinite;">🦴</div>
+    <div class="float-object" style="left: 85%; top: 25%; animation: zigzag 22s ease-in-out infinite 2s;">💊</div>
+    <div class="float-object float-large" style="left: 20%; top: 60%; animation: wave-motion 25s ease-in-out infinite 4s;">🏥</div>
+    <div class="float-object" style="left: 75%; top: 70%; animation: diagonal-bounce 20s ease-in-out infinite 1s;">⚕️</div>
+    <div class="float-object float-small" style="left: 45%; top: 10%; animation: sine-wave 19s ease-in-out infinite 3s;">🩺</div>
+    <div class="float-object float-huge" style="left: 5%; top: 80%; animation: ripple 30s ease-in-out infinite;">🔬</div>
+    <div class="float-object" style="left: 90%; top: 45%; animation: bacteria-swim 24s ease-in-out infinite 5s;">🧬</div>
+    <div class="float-object float-large" style="left: 30%; top: 35%; animation: cube-rotate 21s ease-in-out infinite 2s;">💉</div>
+    <div class="float-object" style="left: 60%; top: 85%; animation: tumble-3d 23s ease-in-out infinite;">🩹</div>
+    <div class="float-object float-small" style="left: 15%; top: 50%; animation: mega-pulse 17s ease-in-out infinite 4s;">🫀</div>
+    <div class="float-object" style="left: 80%; top: 15%; animation: neon-glow 20s ease-in-out infinite 1s;">🧪</div>
+    <div class="float-object float-large" style="left: 40%; top: 75%; animation: double-helix 26s ease-in-out infinite 3s;">📋</div>
+    <div class="float-object" style="left: 70%; top: 40%; animation: flip-crazy 19s ease-in-out infinite;">🔍</div>
+    <div class="float-object float-small" style="left: 25%; top: 90%; animation: bounce-crazy 18s ease-in-out infinite 2s;">🦴</div>
+    <div class="float-object" style="left: 92%; top: 60%; animation: dna-twist 22s ease-in-out infinite 5s;">💊</div>
+    
+    <div class="float-object" style="left: 8%; top: 40%; animation: spiral-in 21s ease-in-out infinite 6s;">🏥</div>
+    <div class="float-object float-large" style="left: 50%; top: 20%; animation: wave-motion 24s ease-in-out infinite 1s;">⚕️</div>
+    <div class="float-object float-small" style="left: 65%; top: 55%; animation: zigzag 20s ease-in-out infinite 3s;">🩺</div>
+    <div class="float-object" style="left: 12%; top: 70%; animation: sine-wave 23s ease-in-out infinite;">🔬</div>
+    <div class="float-object float-huge" style="left: 88%; top: 30%; animation: ripple 28s ease-in-out infinite 4s;">🧬</div>
+    <div class="float-object" style="left: 35%; top: 5%; animation: bacteria-swim 19s ease-in-out infinite 2s;">💉</div>
+    <div class="float-object float-large" style="left: 55%; top: 80%; animation: diagonal-bounce 25s ease-in-out infinite 5s;">🩹</div>
+    <div class="float-object" style="left: 77%; top: 78%; animation: tumble-3d 21s ease-in-out infinite 1s;">🫀</div>
+    <div class="float-object float-small" style="left: 42%; top: 48%; animation: cube-rotate 20s ease-in-out infinite 3s;">🧪</div>
+    <div class="float-object" style="left: 18%; top: 28%; animation: mega-pulse 18s ease-in-out infinite;">📋</div>
+    
+    <div class="float-object float-large" style="left: 95%; top: 85%; animation: neon-glow 24s ease-in-out infinite 4s;">🔍</div>
+    <div class="float-object" style="left: 3%; top: 22%; animation: double-helix 22s ease-in-out infinite 2s;">🦴</div>
+    <div class="float-object float-small" style="left: 48%; top: 92%; animation: flip-crazy 19s ease-in-out infinite 5s;">💊</div>
+    <div class="float-object" style="left: 72%; top: 12%; animation: bounce-crazy 23s ease-in-out infinite;">🏥</div>
+    <div class="float-object float-huge" style="left: 27%; top: 65%; animation: dna-twist 26s ease-in-out infinite 3s;">⚕️</div>
+  </div>
+  
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🦴</span>
+        <span class="logo-text">BoneScan AI</span>
+      </div>
+      
+      <!-- Hamburger Menu Button (Mobile Only) -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="/home#home" class="nav-link cursor-target">Home</a>
+        <a href="/home#features" class="nav-link cursor-target">Features</a>
+        <a href="/home#how-it-works" class="nav-link cursor-target">How It Works</a>
+        <a href="/home#about" class="nav-link cursor-target">About</a>
+        <a href="/education" class="nav-link cursor-target">Education</a>
+        <a href="/statistics" class="nav-link cursor-target">Statistics</a>
+        <a href="/appointments" class="nav-link cursor-target">Appointments</a>
+        {% if current_user %}
+          <a href="/profile" class="nav-link cursor-target">Profile</a>
+          <a href="/dashboard" class="btn-primary cursor-target">Dashboard</a>
+        {% else %}
+          <a href="/login" class="nav-link cursor-target">Login</a>
+          <a href="/dashboard" class="btn-primary cursor-target">Launch Dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu Script -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    let backdrop = null;
+    
+    function createBackdrop() {
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.className = 'menu-backdrop';
+        backdrop.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.7);
+          backdrop-filter: blur(5px);
+          z-index: 999;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          pointer-events: none;
+        `;
+        document.body.appendChild(backdrop);
+      }
+    }
+    
+    function toggleMenu() {
+      const isActive = hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+      
+      if (isActive) {
+        createBackdrop();
+        setTimeout(() => {
+          backdrop.style.opacity = '1';
+          backdrop.style.pointerEvents = 'auto';
+        }, 10);
+        document.body.style.overflow = 'hidden'; // Prevent scrolling when menu open
+      } else {
+        if (backdrop) {
+          backdrop.style.opacity = '0';
+          backdrop.style.pointerEvents = 'none';
+        }
+        document.body.style.overflow = ''; // Restore scrolling
+      }
+    }
+    
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
+    });
+    
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-link, .btn-primary').forEach(link => {
+      link.addEventListener('click', () => {
+        if (hamburger.classList.contains('active')) {
+          toggleMenu();
+        }
+      });
+    });
+    
+    // Close menu when clicking backdrop
+    document.addEventListener('click', (e) => {
+      if (backdrop && backdrop.style.opacity === '1' && 
+          !navLinks.contains(e.target) && 
+          !hamburger.contains(e.target)) {
+        toggleMenu();
+      }
+    });
+  </script>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-background">
+      <div class="hero-gradient"></div>
+      <div class="hero-particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="title-line">Human Care</span>
+          <span class="title-line">Reimagined by <span class="ai-highlight">AI</span></span>
+        </h1>
+        <p class="hero-subtitle">WHERE ARTIFICIAL INTELLIGENCE MEETS HUMAN CARE</p>
+        <p class="hero-description">
+          Advanced deep learning technology for accurate bone tumor detection and classification.
+          Empowering medical professionals with AI-driven oncological insights.
+        </p>
+        <div class="hero-actions">
+          <a href="/dashboard" class="btn-hero-primary cursor-target">Get Started</a>
+          <a href="/home#how-it-works" class="btn-hero-secondary cursor-target">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value">95%+</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">9</div>
+            <div class="stat-label">Tumor Types</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">&lt;3s</div>
+            <div class="stat-label">Analysis Time</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-container">
+          <div class="visual-card card-1 cursor-target">
+            <div class="card-icon">🩻</div>
+            <div class="card-text">Radiological Analysis</div>
+          </div>
+          <div class="visual-card card-2 cursor-target">
+            <div class="card-icon">🔬</div>
+            <div class="card-text">Tumor Detection</div>
+          </div>
+          <div class="visual-card card-3 cursor-target">
+            <div class="card-icon">🎗️</div>
+            <div class="card-text">Cancer Screening</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2 class="section-title">Powerful AI Features</h2>
+      <p class="section-subtitle">Comprehensive oncological bone tumor analysis powered by deep learning</p>
+      
+      <div class="features-grid">
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">🧬</div>
+          <h3 class="feature-title">Advanced Tumor Detection</h3>
+          <p class="feature-description">
+             DenseNet-121 architecture trained on thousands of radiological images for precise oncological diagnosis
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">🩻</div>
+          <h3 class="feature-title">Grad-CAM Visualization</h3>
+          <p class="feature-description">
+             Visual heatmaps highlighting exact tumor regions for enhanced diagnostic confidence
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">🎗️</div>
+          <h3 class="feature-title">Cancer Risk Assessment</h3>
+          <p class="feature-description">
+             Intelligent oncological risk stratification with color-coded malignancy alerts
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">📋</div>
+          <h3 class="feature-title">Clinical Medical Reports</h3>
+          <p class="feature-description">
+             Auto-generated comprehensive PDF reports with oncological diagnosis and treatment recommendations
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">👨‍⚕️</div>
+          <h3 class="feature-title">Specialist Recommendations</h3>
+          <p class="feature-description">
+             Smart referral system connecting patients to oncologists and orthopedic surgeons
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">🏥</div>
+          <h3 class="feature-title">Hospital Network</h3>
+          <p class="feature-description">
+            Database of specialized facilities for bone tumor treatment across India
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">🔄</div>
+          <h3 class="feature-title">Image Comparison</h3>
+          <p class="feature-description">
+            Side-by-side analysis for tracking tumor progression over time
+          </p>
+        </div>
+        
+        <div class="feature-card cursor-target">
+          <div class="feature-icon">📜</div>
+          <h3 class="feature-title">Scan History</h3>
+          <p class="feature-description">
+            Complete patient scan archive with timestamps and historical data
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="how-it-works-section">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Simple 4-step process for bone tumor analysis</p>
+      
+      <div class="steps-container">
+        <div class="step-card cursor-target">
+          <div class="step-number">01</div>
+          <div class="step-icon">📤</div>
+          <h3 class="step-title">Upload Medical Image</h3>
+          <p class="step-description">
+            Upload medical images in JPG, PNG, or DICOM format. Secure and HIPAA-compliant processing.
+          </p>
+        </div>
+        
+        <div class="step-connector"></div>
+        
+        <div class="step-card cursor-target">
+          <div class="step-number">02</div>
+          <div class="step-icon">🧠</div>
+          <h3 class="step-title">AI Analysis</h3>
+          <p class="step-description">
+            Deep learning model analyzes the image and detects tumor presence with high accuracy.
+          </p>
+        </div>
+        
+        <div class="step-connector"></div>
+        
+        <div class="step-card cursor-target">
+          <div class="step-number">03</div>
+          <div class="step-icon">📊</div>
+          <h3 class="step-title">Review Results</h3>
+          <p class="step-description">
+            Get detailed report with tumor type, confidence score, risk level, and visual heatmap.
+          </p>
+        </div>
+        
+        <div class="step-connector"></div>
+        
+        <div class="step-card cursor-target">
+          <div class="step-number">04</div>
+          <div class="step-icon">🏥</div>
+          <h3 class="step-title">Get Recommendations</h3>
+          <p class="step-description">
+            Receive doctor and hospital recommendations with downloadable medical report.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2 class="section-title">About BoneScan AI</h2>
+          <p class="about-description">
+            BoneScan AI is a cutting-edge medical imaging platform that leverages deep learning 
+            to detect and classify bone tumors from medical images. Our system is trained on extensive 
+            datasets of bone tumor imagery and achieves clinical-grade accuracy.
+          </p>
+          <p class="about-description">
+            The platform assists radiologists and orthopedic specialists by providing rapid, 
+            accurate tumor detection with visual explanations (Grad-CAM), comprehensive risk 
+            assessment, and intelligent referral recommendations.
+          </p>
+          <div class="about-features">
+            <div class="about-feature-item">
+              <span class="check-icon"></span>
+              <span>DenseNet-121 Architecture</span>
+            </div>
+            <div class="about-feature-item">
+              <span class="check-icon"></span>
+              <span>9 Tumor Type Classification</span>
+            </div>
+            <div class="about-feature-item">
+              <span class="check-icon"></span>
+              <span>Real-time Processing</span>
+            </div>
+            <div class="about-feature-item">
+              <span class="check-icon"></span>
+              <span>DICOM Format Support</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-card-content">
+              <div class="card-header">Tumor Types Detected</div>
+              <ul class="tumor-list">
+                <li>Osteosarcoma</li>
+                <li>Giant Cell Tumor</li>
+                <li>Osteochondroma</li>
+                <li>Osteofibroma</li>
+                <li>Simple Bone Cyst</li>
+                <li>And 4 more types...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Transform Bone Tumor Diagnosis?</h2>
+        <p class="cta-description">
+          Join healthcare professionals using AI-powered diagnostics for better patient outcomes
+        </p>
+        <a href="/dashboard" class="btn-cta cursor-target">Launch Dashboard Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-title">BoneScan AI</h3>
+          <p class="footer-text">
+            Advanced bone tumor detection powered by artificial intelligence
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/compare">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-heading">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="/home#features">Features</a></li>
+            <li><a href="/home#how-it-works">How It Works</a></li>
+            <li><a href="/home#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-heading">Disclaimer</h4>
+          <p class="footer-text disclaimer">
+            This is an AI-assisted diagnostic tool. Always consult qualified medical 
+            professionals for final diagnosis and treatment decisions.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 BoneScan AI. Built with modern AI technology.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{{ url_for('static', filename='js/target-cursor.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

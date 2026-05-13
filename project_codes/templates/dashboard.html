@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Dashboard - BoneScan AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">BoneScan AI</span>
+      </div>
+      <div class="nav-menu">
+        <a href="/" class="nav-item">🏠 Home</a>
+        <a href="/dashboard" class="nav-item active">🩻 Dashboard</a>
+        <a href="/history" class="nav-item">🗄 History</a>
+        <a href="/compare" class="nav-item">🔬 Compare</a>
+        <a href="/appointments" class="nav-item">📅 Appointments</a>
+        <a href="/education" class="nav-item">🎗️ Education</a>
+        <a href="/statistics" class="nav-item">📊 Statistics</a>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="doctor">Doctor</button>
+        <button class="mode-btn" data-mode="patient">Patient</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Upload Section -->
+      <section class="section upload-section">
+        <div class="section-header">
+          <h2 class="section-title">Upload Bone Medical Image</h2>
+          <p class="section-subtitle">AI-powered oncological screening and tumor detection system</p>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+              <h3 class="upload-title">Drop your radiological image here</h3>
+              <p class="upload-hint">or click to browse medical files</p>
+              <p class="upload-formats">Supports: JPG, PNG, DICOM</p>
+            </div>
+            <input type="file" name="xray" id="fileInput" accept=".jpg,.jpeg,.png,.dcm,.dicom" required>
+          </div>
+          
+          <div class="file-preview" id="filePreview" style="display: none;">
+            <img id="previewImage" alt="Preview">
+            <button type="button" class="btn-remove" id="removeFile">Remove</button>
+          </div>
+          
+          <button type="submit" class="btn-analyze" id="analyzeBtn">
+            <span class="btn-text">Analyze with AI</span>
+          </button>
+        </form>
+        
+        {% if error %}
+        <div class="alert alert-error">
+          {{ error }}
+        </div>
+        {% endif %}
+      </section>
+
+      {% if result %}
+      <!-- Analysis Result Section -->
+      <section class="section result-section">
+        <div class="section-header">
+          <h2 class="section-title">Analysis Results</h2>
+          <p class="section-subtitle">AI-powered tumor detection complete</p>
+        </div>
+        
+        <div class="result-grid">
+          <!-- Main Result Card -->
+          <div class="result-main-card">
+            <div class="result-header">
+              <div class="result-label-group">
+                <span class="result-label">Detected:</span>
+                <h3 class="result-tumor-type">{{ result.tumor_type }}</h3>
+              </div>
+              <div class="confidence-badge">
+                <div class="confidence-circle">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <path class="circle" stroke-dasharray="{{ result.confidence }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                    <text x="18" y="20.35" class="percentage">{{ result.confidence|int }}%</text>
+                  </svg>
+                </div>
+                <span class="confidence-label">Confidence</span>
+              </div>
+            </div>
+            
+            <div class="risk-indicator">
+              <span class="risk-label">Risk Level:</span>
+              <span class="risk-badge risk-{{ result.risk_level }}" style="background: {{ result.risk_color }}">
+                {{ result.risk_level }}
+              </span>
+              <span class="risk-urgency">{{ result.risk_urgency }}</span>
+            </div>
+            
+            <div class="risk-description doctor-mode">
+              <p>{{ result.risk_description }}</p>
+            </div>
+          </div>
+          
+          <!-- All Predictions -->
+          <div class="predictions-card doctor-mode">
+            <h4 class="card-title">🔬 All Predictions</h4>
+            <div class="predictions-list">
+              {% for pred in result.all_predictions %}
+              <div class="prediction-item">
+                <span class="pred-label">{{ pred.label }}</span>
+                <div class="pred-bar-container">
+                  <div class="pred-bar" style="width: {{ pred.prob }}%"></div>
+                </div>
+                <span class="pred-value">{{ pred.prob }}%</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Image Visualization Section -->
+      <section class="section visualization-section">
+        <div class="section-header">
+          <h2 class="section-title">Heatmap Visualization</h2>
+          <p class="section-subtitle">Grad-CAM analysis highlighting tumor regions</p>
+        </div>
+        
+        <div class="visualization-container">
+          <div class="image-viewer">
+            <div class="viewer-controls">
+              <button class="view-btn active" data-view="original">Original Image</button>
+              {% if result.cam_image %}
+              <button class="view-btn" data-view="heatmap">Heatmap Overlay</button>
+              <button class="view-btn" data-view="side-by-side">Side by Side</button>
+              {% endif %}
+            </div>
+            
+            <div class="viewer-content">
+              <div class="image-display" id="originalView">
+                <img src="{{ result.uploaded_image }}" alt="Original Medical Image">
+                <div class="image-label">Original Medical Image</div>
+                {% if not result.cam_image %}
+                <div style="background: rgba(40, 167, 69, 0.1); border: 1px solid rgba(40, 167, 69, 0.3); border-radius: 10px; padding: 1rem; margin-top: 1rem; color: #7ba3ff;">
+                  <p style="margin: 0; font-size: 0.95rem;">✓ No heatmap generated - bone structure appears normal and healthy!</p>
+                </div>
+                {% endif %}
+              </div>
+              
+              {% if result.cam_image %}
+              <div class="image-display" id="heatmapView" style="display: none;">
+                <img src="{{ result.cam_image }}" alt="Heatmap">
+                <div class="image-label">Grad-CAM Heatmap</div>
+              </div>
+              
+              <div class="image-display-grid" id="sideBySideView" style="display: none;">
+                <div class="image-display">
+                  <img src="{{ result.uploaded_image }}" alt="Original">
+                  <div class="image-label">Original</div>
+                </div>
+                <div class="image-display">
+                  <img src="{{ result.cam_image }}" alt="Heatmap">
+                  <div class="image-label">Heatmap</div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+            
+            <div class="heatmap-legend doctor-mode">
+              <div class="legend-title">Heatmap Color Scale</div>
+              <div class="legend-scale">
+                <span class="legend-label">Low Attention</span>
+                <div class="legend-gradient"></div>
+                <span class="legend-label">High Attention</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctor Recommendations Section -->
+      <section class="section recommendations-section">
+        <div class="section-header">
+          <h2 class="section-title">Doctor Recommendations</h2>
+          <p class="section-subtitle">Suggested specialists for your condition</p>
+        </div>
+        
+        <div class="doctors-grid">
+          {% for doctor in result.doctors %}
+          <div class="doctor-card">
+            <div class="doctor-icon">{{ doctor.icon }}</div>
+            <h4 class="doctor-name">{{ doctor.name }}</h4>
+            <p class="doctor-specialty">{{ doctor.specialization }}</p>
+            <p class="doctor-description">{{ doctor.description }}</p>
+            <div class="doctor-reason">
+              <span class="reason-label">Why recommended:</span>
+              <p>{{ doctor.reason }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        
+        <div class="consultation-steps">
+          <h4 class="steps-title">Next Steps</h4>
+          <ol class="steps-list">
+            {% for step in result.consultation_steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Hospital Recommendations Section -->
+      <section class="section hospitals-section">
+        <div class="section-header">
+          <h2 class="section-title">Recommended Hospitals</h2>
+          <p class="section-subtitle">Specialized facilities for bone tumor treatment</p>
+        </div>
+        
+        <div class="hospitals-grid">
+          {% for hospital in result.hospitals %}
+          <div class="hospital-card">
+            <div class="hospital-header">
+              <div class="hospital-icon">{{ hospital.icon }}</div>
+              <div class="hospital-info">
+                <h4 class="hospital-name">{{ hospital.name }}</h4>
+                <p class="hospital-location">{{ hospital.location }}</p>
+              </div>
+              <div class="hospital-rating">
+                <span class="rating-value">{{ hospital.rating }}</span>
+              </div>
+            </div>
+            
+            <p class="hospital-description">{{ hospital.description }}</p>
+            
+            <div class="hospital-specialties">
+              <strong>Specialties:</strong>
+              <div class="specialty-tags">
+                {% for specialty in hospital.specialties %}
+                <span class="specialty-tag">{{ specialty }}</span>
+                {% endfor %}
+              </div>
+            </div>
+            
+            <div class="hospital-strengths">
+              <strong>Key Strengths:</strong>
+              <ul>
+                {% for strength in hospital.strengths[:3] %}
+                <li>{{ strength }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            
+            <div class="hospital-footer">
+              <span class="hospital-contact">{{ hospital.contact }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Medical Report Section -->
+      <section class="section report-section">
+        <div class="section-header">
+          <h2 class="section-title">Medical Report</h2>
+          <p class="section-subtitle">Download comprehensive analysis report</p>
+        </div>
+        
+        <div class="report-card">
+          <div class="report-info">
+            <div class="report-icon">📋</div>
+            <div class="report-details">
+              <h4 class="report-title">Scan Analysis Report</h4>
+              <p class="report-meta">Scan ID: {{ result.id }}</p>
+              <p class="report-meta">Generated: {{ result.timestamp }}</p>
+            </div>
+          </div>
+          <a href="/download_report/{{ result.id }}" class="btn-download" target="_blank">
+            <span class="btn-text">Download PDF Report</span>
+          </a>
+        </div>
+      </section>
+      {% endif %}
+
+    </main>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Analyzing medical image with AI...</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/hospital-finder.js') }}"></script>
+</body>
+</html>

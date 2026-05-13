@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatment Timeline - BoneScan AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-animations-advanced.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #112442 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .add-event-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .add-event-section h2 {
+            color: #0a1628;
+            margin-bottom: 20px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn-add {
+            background: linear-gradient(135deg, #4d7cff 0%, #3a5fd9 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(77, 124, 255, 0.3);
+        }
+        .timeline-section {
+            position: relative;
+            padding-left: 50px;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #4d7cff, #3a5fd9);
+        }
+        .timeline-event {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            position: relative;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+        .timeline-event::after {
+            content: '';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.03;
+            top: 20px;
+            right: 20px;
+        }
+        .timeline-event:hover {
+            transform: translateX(5px);
+        }
+        .timeline-event::before {
+            content: '';
+            position: absolute;
+            left: -43px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: #4d7cff;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(77, 124, 255, 0.2);
+        }
+        .event-icon {
+            font-size: 32px;
+            float: right;
+        }
+        .event-type {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e7f0ff;
+            color: #4d7cff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .event-title {
+            font-size: 22px;
+            color: #0a1628;
+            margin: 10px 0;
+        }
+        .event-description {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .event-datetime {
+            color: #999;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .upcoming-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .upcoming-section h2 {
+            color: #0a1628;
+            margin-bottom: 20px;
+        }
+        .upcoming-event {
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .days-until {
+            display: inline-block;
+            background: #ffc107;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .nav-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Medical Background - CRAZY TIMELINE JOURNEY THEME -->
+    <div class="medical-bg-animation">
+        <!-- Figure-8 & Orbital Patterns -->
+        <div class="float-object figure-eight-path" style="top: 15%; left: 20%;"></div>
+        <div class="float-object orbital-wild float-large" style="top: 30%; right: 15%;">⏰</div>
+        <div class="float-object figure-eight-path" style="top: 60%; left: 10%; animation-delay: 10s;"></div>
+        
+        <!-- Pendulum Swings -->
+        <div class="float-object pendulum-crazy" style="top: 25%; left: 40%;"></div>
+        <div class="float-object pendulum-crazy" style="top: 70%; right: 25%; animation-delay: 4s;"></div>
+        
+        <!-- Bouncing Timeline Elements -->
+        <div class="float-object bounce-wild" style="top: 10%; right: 10%;"></div>
+        <div class="float-object diagonal-bounce" style="top: 45%; left: 30%;"></div>
+        <div class="float-object bounce-wild" style="top: 80%; right: 20%; animation-delay: 2s;"></div>
+        
+        <!-- 3D Medical History -->
+        <div class="float-object tumble-crazy" style="top: 20%; right: 30%;"></div>
+        <div class="float-object flip-wild" style="top: 55%; left: 5%;"></div>
+        
+        <!-- Spiraling Progress -->
+        <div class="float-object spiral-crazy" style="top: 35%; right: 5%;"></div>
+        <div class="float-object helix-3d" style="top: 65%; left: 45%;"></div>
+        
+        <!-- Heartbeat & Vital Signs -->
+        <div class="heartbeat-line" style="top: 40%;"></div>
+        <div class="float-object mega-pulse" style="top: 50%; right: 40%;"></div>
+        
+        <!-- Molecule Bonds (Timeline Connections) -->
+        <div class="molecule-bond" style="top: 25%; left: 55%;"></div>
+        <div class="molecule-bond" style="top: 75%; right: 10%; animation-delay: 2.5s;"></div>
+        
+        <!-- Pulse Rings -->
+        <div class="pulse-ring" style="top: 15%; left: 60%;"></div>
+        <div class="pulse-ring" style="top: 85%; right: 35%; animation-delay: 2s;"></div>
+        
+        <!-- Morphing Timeline Blobs -->
+        <div class="blob-float" style="top: 5%; right: 20%;"></div>
+    </div>
+    <div class="timeline-container">
+        <div class="page-header">
+            <h1>🏥 {{ translations.treatment_timeline if translations else 'Clinical Treatment Timeline' }}</h1>
+            <p>🩺 Comprehensive Medical Journey & Oncological Care Tracker 💊</p>
+            <div style="margin-top: 15px; font-size: 32px; opacity: 0.3;">
+                       
+            </div>
+        </div>
+
+        <!-- Add Event Form -->
+        <div class="add-event-section">
+            <h2>➕ {{ translations.add_event if translations else 'Add New Event' }}</h2>
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="title">Event Title *</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Event Type *</label>
+                        <select id="type" name="type" required>
+                            <option value="diagnosis">🔬 Pathological Diagnosis</option>
+                            <option value="scan">🩻 Radiological Scan</option>
+                            <option value="consultation">👨‍⚕️ Oncology Consultation</option>
+                            <option value="treatment">💊 Treatment Session</option>
+                            <option value="surgery">🏥 Surgical Procedure</option>
+                            <option value="followup">📋 Post-Treatment Follow-up</option>
+                            <option value="medication">💉 Medication/Chemotherapy</option>
+                            <option value="test">🧪 Laboratory Test</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" value="12:00">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Add details about this event..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn-add">Add Event</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Upcoming Events -->
+        {% if upcoming and upcoming|length > 0 %}
+        <div class="upcoming-section">
+            <h2>⏰ Upcoming Events</h2>
+            {% for event in upcoming %}
+            <div class="upcoming-event">
+                <span class="days-until">In {{ event.days_until }} days</span>
+                <strong>{{ event.title }}</strong>
+                <span style="color: #666;"> - {{ event.date }} at {{ event.time }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Timeline Events -->
+        {% if timeline and timeline.events %}
+        <div class="timeline-section">
+            <div class="timeline-line"></div>
+            {% for event in timeline.events|reverse %}
+            <div class="timeline-event">
+                <span class="event-icon">
+                    {% if event.type == 'diagnosis' %}
+                    {% elif event.type == 'scan' %}
+                    {% elif event.type == 'consultation' %}‍
+                    {% elif event.type == 'treatment' %}
+                    {% elif event.type == 'surgery' %}
+                    {% elif event.type == 'followup' %}
+                    {% elif event.type == 'medication' %}
+                    {% elif event.type == 'test' %}
+                    {% else %}{% endif %}
+                </span>
+                <div class="event-type">{{ event.type }}</div>
+                <h3 class="event-title">{{ event.title }}</h3>
+                {% if event.description %}
+                <p class="event-description">{{ event.description }}</p>
+                {% endif %}
+                <div class="event-datetime">
+                     {{ event.date }} {% if event.time %}at {{ event.time }}{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon"></div>
+            <h2>No Timeline Events Yet</h2>
+            <p>Start tracking your medical journey by adding your first event above!</p>
+        </div>
+        {% endif %}
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">← Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('profile') if current_user else url_for('login') }}">Profile</a>
+        </div>
+    </div>
+</body>
+</html>

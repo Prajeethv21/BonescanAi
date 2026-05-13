@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BoneScan AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-animations-advanced.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+        .register-container {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .register-header h1 {
+            color: #0a1628;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #4d7cff;
+        }
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4d7cff 0%, #3a5fd9 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(77, 124, 255, 0.3);
+        }
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        .login-link a {
+            color: #4d7cff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Medical Background - CRAZY NEW PATIENT WELCOME THEME -->
+    <div class="medical-bg-animation">
+        <!-- Rainbow Welcome Pulse -->
+        <div class="float-object rainbow-crazy float-huge" style="top: 45%; left: 50%; opacity: 0.06;"></div>
+        <div class="float-object rainbow-crazy float-large" style="top: 20%; right: 20%;"></div>
+        
+        <!-- Star Burst Welcome -->
+        <div class="float-object star-burst-anim float-large" style="top: 15%; left: 15%;"></div>
+        <div class="float-object star-burst-anim" style="top: 75%; right: 15%; animation-delay: 5s;"></div>
+        
+        <!-- Morphing Medical Blobs -->
+        <div class="blob-float" style="top: 10%; right: 30%;"></div>
+        <div class="blob-float" style="top: 40%; left: 10%;"></div>
+        <div class="morph-crazy" style="top: 70%; left: 35%;"></div>
+        <div class="morph-crazy" style="top: 30%; right: 10%; animation-delay: 6s;"></div>
+        
+        <!-- Bouncing Welcome Icons -->
+        <div class="float-object bounce-wild" style="top: 25%; left: 30%;"></div>
+        <div class="float-object diagonal-bounce" style="top: 60%; right: 25%;"></div>
+        <div class="float-object bounce-wild" style="top: 80%; left: 20%; animation-delay: 2s;"></div>
+        
+        <!-- 3D Rotating Registration -->
+        <div class="float-object tumble-crazy" style="top: 35%; left: 5%;"></div>
+        <div class="float-object flip-wild" style="top: 65%; right: 5%;"></div>
+        
+        <!-- Spiral Entry -->
+        <div class="float-object spiral-crazy" style="top: 5%; left: 45%;"></div>
+        <div class="float-object helix-3d" style="top: 85%; right: 40%;"></div>
+        
+        <!-- Neon Medical Welcome -->
+        <div class="float-object neon-medical" style="top: 50%; left: 70%;"></div>
+        
+        <!-- Mega Pulse Welcome -->
+        <div class="float-object mega-pulse" style="top: 10%; right: 50%;"></div>
+        
+        <!-- Ripple Welcome Waves -->
+        <div class="ripple-effect" style="top: 40%; right: 35%;"></div>
+        <div class="ripple-effect" style="top: 70%; left: 40%; animation-delay: 4s;"></div>
+    </div>
+    <div class="register-container">
+        <div class="register-header">
+            <h1> BoneScan AI</h1>
+            <p> Create Your Medical Profile</p>
+            <div style="margin-top: 10px; font-size: 24px; opacity: 0.3;">
+                    
+            </div>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;"> Register for AI-Powered Tumor Analysis</p>
+        </div>
+        
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password (min 6 characters) *</label>
+                <input type="password" id="password" name="password" minlength="6" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob">
+            </div>
+            
+            <button type="submit" class="btn-register">Create Account</button>
+        </form>
+        
+        <div class="login-link">
+            Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+        
+        <div class="login-link">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tumor.name }} - BoneScan AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-animations-advanced.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #112442 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        .tumor-header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .tumor-icon-large {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .tumor-title {
+            font-size: 36px;
+            color: #0a1628;
+            margin-bottom: 10px;
+        }
+        .tumor-type-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #e7f0ff;
+            color: #4d7cff;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .section h2 {
+            color: #0a1628;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #4d7cff;
+            padding-bottom: 10px;
+        }
+        .description {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+        }
+        .list-section ul {
+            padding-left: 20px;
+        }
+        .list-section li {
+            margin: 12px 0;
+            line-height: 1.6;
+            color: #555;
+        }
+        .prognosis-box {
+            background: #e7f0ff;
+            padding: 20px;
+            border-left: 4px solid #4d7cff;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .prevention-box {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 4px solid #28a745;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Medical Background - CRAZY MOLECULAR DEEP DIVE THEME -->
+    <div class="medical-bg-animation">
+        <!-- DNA & Molecular Structure -->
+        <div class="float-object dna-crazy float-large" style="top: 10%; left: 10%;"></div>
+        <div class="float-object helix-3d float-large" style="top: 30%; right: 10%;"></div>
+        <div class="dna-helix-line" style="top: 20%; left: 25%;"></div>
+        <div class="dna-helix-line" style="top: 50%; right: 20%; animation-delay: 3s;"></div>
+        <div class="dna-helix-line" style="top: 70%; left: 15%; animation-delay: 6s;"></div>
+        
+        <!-- Molecule Bonds Everywhere -->
+        <div class="molecule-bond" style="top: 15%; right: 30%;"></div>
+        <div class="molecule-bond" style="top: 45%; left: 35%; animation-delay: 2s;"></div>
+        <div class="molecule-bond" style="top: 75%; right: 15%; animation-delay: 4s;"></div>
+        <div class="molecule-bond" style="top: 60%; left: 5%; animation-delay: 6s;"></div>
+        
+        <!-- Cellular Mitosis -->
+        <div class="mitosis-anim" style="top: 25%; left: 45%; width: 90px; height: 90px; background: rgba(40, 167, 69, 0.3); border-radius: 50%;"></div>
+        <div class="mitosis-anim" style="top: 55%; right: 35%; width: 75px; height: 75px; background: rgba(255, 193, 7, 0.3); border-radius: 50%; animation-delay: 5s;"></div>
+        
+        <!-- 3D Rotating Microscopes -->
+        <div class="float-object cube-spin float-huge" style="top: 40%; left: 50%; opacity: 0.05;"></div>
+        <div class="float-object tumble-crazy" style="top: 80%; right: 45%;"></div>
+        
+        <!-- Spiral Research -->
+        <div class="float-object spiral-crazy" style="top: 5%; right: 5%;"></div>
+        <div class="float-object spiral-crazy" style="top: 85%; left: 30%; animation-delay: 7s;"></div>
+        
+        <!-- Bouncing Molecules -->
+        <div class="float-object bounce-wild" style="top: 35%; right: 50%; font-size: 30px;"></div>
+        <div class="float-object bounce-wild" style="top: 65%; left: 60%; font-size: 25px; animation-delay: 2s;"></div>
+        
+        <!-- Neon Radicals -->
+        <div class="float-object neon-medical" style="top: 50%; left: 20%;"></div>
+        
+        <!-- Ripple Effects -->
+        <div class="ripple-effect" style="top: 30%; left: 60%;"></div>
+        <div class="ripple-effect" style="top: 70%; right: 25%; animation-delay: 4s;"></div>
+    </div>
+    <div class="detail-container">
+        <a href="{{ url_for('education') }}" class="back-link">← Back to Education Hub</a>
+        
+        {% if tumor %}
+        <div class="tumor-header">
+            <div class="tumor-icon-large">{{ tumor.icon }}</div>
+            <h1 class="tumor-title">{{ tumor.name }}</h1>
+            <span class="tumor-type-badge">{{ tumor.type }}</span>
+        </div>
+
+        <div class="section">
+            <h2> Clinical Overview</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Pathological classification and tumor characteristics</p>
+            <p class="description">{{ tumor.description }}</p>
+        </div>
+
+        <div class="section list-section">
+            <h2> {{ translations.symptoms if translations else 'Clinical Symptoms & Presentation' }}</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Common signs and manifestations of bone tumor pathology</p>
+            <ul>
+                {% for symptom in tumor.symptoms %}
+                <li>{{ symptom }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section list-section">
+            <h2> Etiology & Risk Factors</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Oncological causes and predisposing conditions</p>
+            <ul>
+                {% for cause in tumor.causes %}
+                <li>{{ cause }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section list-section">
+            <h2> {{ translations.treatment if translations else 'Treatment Protocols & Interventions' }}</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Medical, surgical, and oncological treatment modalities</p>
+            <ul>
+                {% for treatment in tumor.treatment %}
+                <li>{{ treatment }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2> Clinical Prognosis</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Expected outcomes and survival analysis</p>
+            <div class="prognosis-box">
+                <strong> Medical Outlook:</strong> {{ tumor.prognosis }}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2> Cancer Prevention & Risk Reduction</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;"> Preventive measures and lifestyle modifications</p>
+            <div class="prevention-box">
+                <strong> Prevention Strategy:</strong> {{ tumor.prevention }}
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('dashboard') }}" style="color: white; text-decoration: none; padding: 15px 30px; background: linear-gradient(135deg, #4d7cff 0%, #3a5fd9 100%); border-radius: 8px; display: inline-block;">
+                 Get AI-Powered Analysis
+            </a>
+            <a href="{{ url_for('appointments') }}" style="color: white; text-decoration: none; padding: 15px 30px; background: linear-gradient(135deg, #28a745 0%, #20a03d 100%); border-radius: 8px; display: inline-block; margin-left: 15px;">
+                ‍ Book Specialist Consultation
+            </a>
+        </div>
+        
+        {% else %}
+        <div class="section">
+            <h2>Tumor information not found</h2>
+            <p>The requested tumor type could not be found.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

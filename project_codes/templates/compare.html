@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Comparison - BoneScan AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/compare.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🦴</span>
+        <span class="logo-text">BoneScan AI</span>
+      </div>
+      <div class="nav-menu">
+        <a href="/" class="nav-item">🏠 Home</a>
+        <a href="/dashboard" class="nav-item">🔬 Dashboard</a>
+        <a href="/history" class="nav-item">📋 History</a>
+        <a href="/compare" class="nav-item active">🔍 Compare</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="compare-container">
+    <div class="page-header">
+      <h1 class="page-title">Image Comparison</h1>
+      <p class="page-subtitle">Compare two medical images side-by-side to track tumor progression</p>
+    </div>
+
+    {% if not result1 and not result2 %}
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data" id="compareForm">
+      <div class="upload-grid">
+        <!-- Image 1 Upload -->
+        <div class="upload-column">
+          <div class="column-header">
+            <h3 class="column-title">Image 1 (Earlier Scan)</h3>
+          </div>
+          <div class="upload-area" id="uploadArea1">
+            <div class="upload-content">
+              <div class="upload-icon">📁</div>
+              <h4>Upload First Medical Image</h4>
+              <p class="upload-hint">Click to browse</p>
+            </div>
+            <input type="file" name="image1" id="fileInput1" accept=".jpg,.jpeg,.png,.dcm,.dicom" required>
+          </div>
+          <div class="file-preview" id="preview1" style="display: none;">
+            <img id="previewImage1" alt="Preview 1">
+            <button type="button" class="btn-remove" data-target="1"></button>
+          </div>
+        </div>
+
+        <!-- VS Divider -->
+        <div class="vs-divider">
+          <span class="vs-text">VS</span>
+        </div>
+
+        <!-- Image 2 Upload -->
+        <div class="upload-column">
+          <div class="column-header">
+            <h3 class="column-title">Image 2 (Recent Scan)</h3>
+          </div>
+          <div class="upload-area" id="uploadArea2">
+            <div class="upload-content">
+              <div class="upload-icon">📁</div>
+              <h4>Upload Second Medical Image</h4>
+              <p class="upload-hint">Click to browse</p>
+            </div>
+            <input type="file" name="image2" id="fileInput2" accept=".jpg,.jpeg,.png,.dcm,.dicom" required>
+          </div>
+          <div class="file-preview" id="preview2" style="display: none;">
+            <img id="previewImage2" alt="Preview 2">
+            <button type="button" class="btn-remove" data-target="2"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-compare" id="compareBtn">
+          <span class="btn-icon"></span>
+          <span class="btn-text">Compare with AI</span>
+        </button>
+      </div>
+    </form>
+
+    {% if error %}
+    <div class="alert alert-error">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Comparison Results -->
+    <div class="results-container">
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <a href="/compare" class="btn-secondary">New Comparison</a>
+        <button id="toggleViewBtn" class="btn-secondary">Toggle View Mode</button>
+      </div>
+
+      <!-- Side by Side Comparison -->
+      <div class="comparison-grid" id="comparisonGrid">
+        <!-- Result 1 -->
+        <div class="result-column">
+          <div class="column-header">
+            <h3 class="column-title">Image 1 (Earlier)</h3>
+          </div>
+          
+          <div class="result-card">
+            <!-- Image -->
+            <div class="image-container">
+              <img src="{{ result1.uploaded_image }}" alt="Image 1" class="result-image original-image">
+              {% if result1.cam_image %}
+              <img src="{{ result1.cam_image }}" alt="Heatmap 1" class="result-image heatmap-image" style="display: none;">
+              {% endif %}
+            </div>
+            
+            <!-- Analysis Results -->
+            <div class="result-info">
+              <div class="info-row">
+                <span class="info-label">Detected:</span>
+                <span class="info-value tumor-type">{{ result1.tumor_type }}</span>
+              </div>
+              
+              <div class="info-row">
+                <span class="info-label">Confidence:</span>
+                <span class="info-value confidence">{{ result1.confidence }}%</span>
+              </div>
+              
+              <div class="info-row">
+                <span class="info-label">Risk Level:</span>
+                <span class="risk-badge risk-{{ result1.risk_level }}" style="background: {{ result1.risk_color }}">
+                  {{ result1.risk_level }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Insights -->
+        <div class="insights-column">
+          <div class="insights-card">
+            <h4 class="insights-title">Comparison Insights</h4>
+            
+            {% if result1.tumor_type == result2.tumor_type %}
+            <div class="insight-item">
+              <div class="insight-text">
+                <strong>Consistent Detection:</strong>
+                <p>Both scans show {{ result1.tumor_type }}</p>
+              </div>
+            </div>
+            {% else %}
+            <div class="insight-item alert">
+              <div class="insight-text">
+                <strong>Different Tumor Types Detected:</strong>
+                <p>Image 1: {{ result1.tumor_type }}</p>
+                <p>Image 2: {{ result2.tumor_type }}</p>
+              </div>
+            </div>
+            {% endif %}
+            
+            {% set conf_diff = result2.confidence - result1.confidence %}
+            <div class="insight-item">
+              <div class="insight-text">
+                <strong>Confidence Change:</strong>
+                <p>
+                  {% if conf_diff > 0 %}
+                  Increased by {{ conf_diff|round(1) }}%
+                  {% elif conf_diff < 0 %}
+                  Decreased by {{ (conf_diff * -1)|round(1) }}%
+                  {% else %}
+                  No change in confidence
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+            
+            {% if result1.risk_level != result2.risk_level %}
+            <div class="insight-item {% if result2.risk_level == 'HIGH' %}alert{% endif %}">
+              <div class="insight-text">
+                <strong>Risk Level Change:</strong>
+                <p>Changed from {{ result1.risk_level }} to {{ result2.risk_level }}</p>
+              </div>
+            </div>
+            {% endif %}
+            
+            <div class="insight-recommendation">
+              <h5>Recommendation:</h5>
+              {% if conf_diff > 10 or result2.risk_level == 'HIGH' %}
+              <p class="recommendation-text urgent">
+                Immediate follow-up with orthopedic oncologist recommended due to 
+                {% if conf_diff > 10 %}increased confidence{% endif %}
+                {% if result2.risk_level == 'HIGH' %}high risk level{% endif %}.
+              </p>
+              {% else %}
+              <p class="recommendation-text">
+                Continue monitoring. Schedule regular follow-up scans as advised by your physician.
+              </p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Result 2 -->
+        <div class="result-column">
+          <div class="column-header">
+            <h3 class="column-title">Image 2 (Recent)</h3>
+          </div>
+          
+          <div class="result-card">
+            <!-- Image -->
+            <div class="image-container">
+              <img src="{{ result2.uploaded_image }}" alt="Image 2" class="result-image original-image">
+              {% if result2.cam_image %}
+              <img src="{{ result2.cam_image }}" alt="Heatmap 2" class="result-image heatmap-image" style="display: none;">
+              {% endif %}
+            </div>
+            
+            <!-- Analysis Results -->
+            <div class="result-info">
+              <div class="info-row">
+                <span class="info-label">Detected:</span>
+                <span class="info-value tumor-type">{{ result2.tumor_type }}</span>
+              </div>
+              
+              <div class="info-row">
+                <span class="info-label">Confidence:</span>
+                <span class="info-value confidence">{{ result2.confidence }}%</span>
+              </div>
+              
+              <div class="info-row">
+                <span class="info-label">Risk Level:</span>
+                <span class="risk-badge risk-{{ result2.risk_level }}" style="background: {{ result2.risk_color }}">
+                  {{ result2.risk_level }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Comparing images with AI...</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+</body>
+</html>

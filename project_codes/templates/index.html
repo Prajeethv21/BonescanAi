@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan History - BoneScan AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/medical-animations-advanced.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a1628 0%, #0d1d3a 35%, #112442 65%, #0f1e38 100%);
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #e8f0ff;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 15px;
+    }
+    
+    .nav-links a {
+      background: rgba(18, 32, 58, 0.9);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      border: 1px solid rgba(77, 124, 255, 0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      background: rgba(77, 124, 255, 0.3);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px 40px;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 40px;
+      background: linear-gradient(120deg, #5b8dff, #7ba3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .history-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .history-item {
+      background: rgba(18, 32, 58, 0.75);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(77, 124, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .history-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(77, 124, 255, 0.5);
+      box-shadow: 0 8px 24px rgba(77, 124, 255, 0.3);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .history-id {
+      font-family: 'Orbitron', sans-serif;
+      color: #6b9eff;
+      font-size: 1.1rem;
+    }
+
+    .history-date {
+      color: rgba(232, 240, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .history-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .detail-item {
+      background: rgba(77, 124, 255, 0.1);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      color: rgba(232, 240, 255, 0.7);
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #7ba3ff;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .risk-HIGH {
+      background: #dc3545;
+      color: white;
+    }
+
+    .risk-MEDIUM {
+      background: #ffc107;
+      color: #333;
+    }
+
+    .risk-LOW {
+      background: #28a745;
+      color: white;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(232, 240, 255, 0.6);
+    }
+
+    .empty-state svg {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Medical Background - CRAZY SCAN HISTORY THEME -->
+  <div class="medical-bg-animation">
+    <!-- Timeline Figure-8 Patterns -->
+    <div class="float-object figure-eight-path" style="top: 20%; left: 15%;"></div>
+    <div class="float-object figure-eight-path" style="top: 60%; right: 20%; animation-delay: 10s;"></div>
+    
+    <!-- 3D Rotating Scans -->
+    <div class="float-object cube-spin float-large" style="top: 15%; right: 10%;"></div>
+    <div class="float-object tumble-crazy" style="top: 45%; left: 10%;"></div>
+    <div class="float-object flip-wild" style="top: 75%; right: 15%;"></div>
+    
+    <!-- Spiral Data Retrieval -->
+    <div class="float-object spiral-crazy" style="top: 10%; left: 40%;"></div>
+    <div class="float-object helix-3d" style="top: 70%; left: 45%;"></div>
+    
+    <!-- Wave Data Patterns -->
+    <div class="float-object wave-rider" style="top: 30%; right: 30%;"></div>
+    <div class="float-object zigzag-path" style="top: 55%; left: 35%;"></div>
+    
+    <!-- Bouncing Archive Icons -->
+    <div class="float-object bounce-wild" style="top: 25%; left: 60%;"></div>
+    <div class="float-object diagonal-bounce" style="top: 65%; right: 35%;"></div>
+    
+    <!-- Orbital History -->
+    <div class="float-object orbital-wild" style="top: 40%; right: 5%;"></div>
+    
+    <!-- Scanner Lines Multiple -->
+    <div class="scanner-line" style="top: 0; left: 25%;"></div>
+    <div class="scanner-line" style="top: 0; left: 65%; animation-delay: 3s;"></div>
+    
+    <!-- Pulse Rings for Active Scans -->
+    <div class="pulse-ring" style="top: 20%; right: 45%;"></div>
+    <div class="pulse-ring" style="top: 80%; left: 50%; animation-delay: 2s;"></div>
+    
+    <!-- Neon Medical Data -->
+    <div class="float-object neon-medical" style="top: 50%; left: 70%;"></div>
+    
+    <!-- Morphing Archive Blobs -->
+    <div class="blob-float" style="top: 5%; right: 25%;"></div>
+    <div class="morph-crazy" style="top: 85%; left: 25%;"></div>
+  </div>
+  <div class="nav-links">
+    <a href="/"> Home</a>
+    <a href="/history"> History</a>
+    <a href="/compare"> Compare</a>
+  </div>
+
+  <div class="container">
+    <h1 class="hero-title"> Scan History</h1>
+
+    {% if history and history|length > 0 %}
+    <div class="history-grid">
+      {% for item in history %}
+      <div class="history-item">
+        <div class="history-header">
+          <div class="history-id">{{ item.id }}</div>
+          <div class="history-date">{{ item.timestamp }}</div>
+        </div>
+        
+        <div class="history-details">
+          <div class="detail-item">
+            <div class="detail-label">Tumor Type</div>
+            <div class="detail-value">{{ item.tumor_type }}</div>
+          </div>
+          
+          <div class="detail-item">
+            <div class="detail-label">Confidence</div>
+            <div class="detail-value">{{ item.confidence|round(1) }}%</div>
+          </div>
+          
+          <div class="detail-item">
+            <div class="detail-label">Risk Level</div>
+            <div class="detail-value">
+              <span class="risk-badge risk-{{ item.risk_level }}">{{ item.risk_level }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+      </svg>
+      <h2>No Scan History</h2>
+      <p>Upload your first scan to start building your history.</p>
+      <a href="/" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: linear-gradient(135deg, #4d7cff, #5b8dff); color: white; text-decoration: none; border-radius: 10px;">Upload Scan</a>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

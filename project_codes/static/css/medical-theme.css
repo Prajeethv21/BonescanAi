@@ -1,0 +1,416 @@
+/* Medical & Oncology Theme Enhancements */
+/* Cancer Awareness Ribbon Animation */
+
+@keyframes ribbon-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes pulse-medical {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(0.95); }
+    20%, 40% { transform: scale(1.05); }
+}
+
+@keyframes dna-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Medical Background Patterns */
+.medical-pattern {
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(77, 124, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(40, 167, 69, 0.05) 0%, transparent 50%);
+}
+
+/* Cancer Ribbon Decorative Element */
+.cancer-ribbon {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 40px;
+    margin: 0 5px;
+}
+
+.cancer-ribbon::before {
+    content: '🎗️';
+    font-size: 24px;
+    animation: ribbon-float 3s ease-in-out infinite;
+}
+
+/* Medical Icon Pulse Effect */
+.medical-icon-pulse {
+    animation: pulse-medical 2s ease-in-out infinite;
+}
+
+/* Heartbeat Animation for Critical Alerts */
+.heartbeat-alert {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* DNA Helix Loader */
+.dna-loader {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(77, 124, 255, 0.3);
+    border-top-color: #4d7cff;
+    border-radius: 50%;
+    animation: dna-spin 1s linear infinite;
+}
+
+/* Medical Cross Symbol */
+.medical-cross {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+}
+
+.medical-cross::before,
+.medical-cross::after {
+    content: '';
+    position: absolute;
+    background: #28a745;
+}
+
+.medical-cross::before {
+    width: 4px;
+    height: 20px;
+    left: 8px;
+}
+
+.medical-cross::after {
+    width: 20px;
+    height: 4px;
+    top: 8px;
+}
+
+/* Bone Structure SVG Pattern */
+.bone-pattern {
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(77, 124, 255, 0.02) 10px,
+            rgba(77, 124, 255, 0.02) 20px
+        );
+}
+
+/* X-Ray Effect Overlay */
+.xray-overlay {
+    position: relative;
+    overflow: hidden;
+}
+
+.xray-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: xray-scan 3s ease-in-out infinite;
+}
+
+@keyframes xray-scan {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* Oncology Badge Styles */
+.oncology-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c92a60 100%);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+}
+
+.oncology-badge::before {
+    content: '🎗️ ';
+}
+
+/* Clinical Risk Indicators */
+.risk-indicator-low {
+    border-left: 5px solid #28a745;
+    background: linear-gradient(90deg, rgba(40, 167, 69, 0.1) 0%, transparent 100%);
+}
+
+.risk-indicator-medium {
+    border-left: 5px solid #ffc107;
+    background: linear-gradient(90deg, rgba(255, 193, 7, 0.1) 0%, transparent 100%);
+}
+
+.risk-indicator-high {
+    border-left: 5px solid #dc3545;
+    background: linear-gradient(90deg, rgba(220, 53, 69, 0.1) 0%, transparent 100%);
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Medical Equipment Icons */
+.equipment-icon {
+    font-size: 48px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    filter: drop-shadow(0 4px 8px rgba(77, 124, 255, 0.2));
+}
+
+/* Pathology Report Style */
+.pathology-report {
+    background: white;
+    border: 2px solid #4d7cff;
+    border-left: 8px solid #4d7cff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(77, 124, 255, 0.1);
+    position: relative;
+}
+
+.pathology-report::before {
+    content: '🔬';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 32px;
+    opacity: 0.1;
+}
+
+/* Radiological Scan Frame */
+.scan-frame {
+    border: 3px solid #0a1628;
+    box-shadow: 
+        inset 0 0 20px rgba(77, 124, 255, 0.2),
+        0 0 30px rgba(77, 124, 255, 0.1);
+    position: relative;
+}
+
+.scan-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4d7cff, transparent);
+    animation: scan-line 2s linear infinite;
+}
+
+@keyframes scan-line {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* Microscope View Effect */
+.microscope-view {
+    border-radius: 50%;
+    border: 8px solid #0a1628;
+    box-shadow: 
+        inset 0 0 50px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(77, 124, 255, 0.3);
+    overflow: hidden;
+}
+
+/* Syringe Pointer Cursor */
+.syringe-pointer {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><text y="20" font-size="20">💉</text></svg>'), auto;
+}
+
+/* Hospital Sign Glow */
+.hospital-glow {
+    text-shadow: 
+        0 0 10px rgba(40, 167, 69, 0.5),
+        0 0 20px rgba(40, 167, 69, 0.3),
+        0 0 30px rgba(40, 167, 69, 0.2);
+    animation: pulse-medical 2s ease-in-out infinite;
+}
+
+/* Tumor Cell Border Pattern */
+.tumor-border {
+    border: 3px dashed rgba(220, 53, 69, 0.5);
+    border-radius: 20px;
+    position: relative;
+    animation: pulse-medical 3s ease-in-out infinite;
+}
+
+/* Chemotherapy Drip Animation */
+.chemo-drip {
+    position: relative;
+}
+
+.chemo-drip::after {
+    content: '💧';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    animation: drip 2s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes drip {
+    0% { top: -10px; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Skeleton Anatomy Overlay */
+.skeleton-overlay {
+    position: relative;
+}
+
+.skeleton-overlay::before {
+    content: '🦴';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Clinical Grade Badge */
+.clinical-grade {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #4d7cff 0%, #3a5fd9 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(77, 124, 255, 0.3);
+}
+
+.clinical-grade::before {
+    content: '⚕️';
+    font-size: 18px;
+}
+
+/* Malignancy Alert */
+.malignancy-alert {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 5px solid #a71d2a;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    box-shadow: 0 4px 20px rgba(220, 53, 69, 0.4);
+}
+
+.malignancy-alert::before {
+    content: '⚠️ ';
+    font-size: 24px;
+}
+
+/* Benign Indicator */
+.benign-indicator {
+    background: linear-gradient(135deg, #28a745 0%, #20a03d 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-left: 5px solid #1e7e34;
+    box-shadow: 0 4px 20px rgba(40, 167, 69, 0.4);
+}
+
+.benign-indicator::before {
+    content: '✅ ';
+    font-size: 24px;
+}
+
+/* Medical Gradient Backgrounds */
+.gradient-oncology {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c92a60 100%);
+}
+
+.gradient-radiology {
+    background: linear-gradient(135deg, #4d7cff 0%, #3a5fd9 100%);
+}
+
+.gradient-pathology {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.gradient-surgery {
+    background: linear-gradient(135deg, #6f42c1 0%, #59339d 100%);
+}
+
+/* Stethoscope Decoration */
+.stethoscope-decor::before {
+    content: '🩺';
+    font-size: 80px;
+    position: absolute;
+    opacity: 0.05;
+    top: 20px;
+    right: 20px;
+    transform: rotate(15deg);
+}
+
+/* Lab Coat White Background */
+.lab-coat-white {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+}
+
+/* Emergency Red Pulse */
+.emergency-pulse {
+    animation: emergency-flash 1s ease-in-out infinite;
+}
+
+@keyframes emergency-flash {
+    0%, 100% { background-color: #dc3545; }
+    50% { background-color: #c82333; }
+}
+
+/* Medical Chart Lines */
+.chart-lines {
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 40px,
+        rgba(77, 124, 255, 0.1) 40px,
+        rgba(77, 124, 255, 0.1) 41px
+    );
+}
+
+/* Accessibility: High Contrast Medical Mode */
+@media (prefers-contrast: high) {
+    .medical-icon-pulse,
+    .hospital-glow,
+    .tumor-border {
+        animation: none;
+    }
+    
+    .oncology-badge,
+    .clinical-grade {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Print Styles for Medical Reports */
+@media print {
+    .medical-pattern,
+    .xray-overlay::after,
+    .scan-frame::after {
+        display: none;
+    }
+    
+    .pathology-report {
+        page-break-inside: avoid;
+    }
+}

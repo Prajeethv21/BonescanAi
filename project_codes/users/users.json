@@ -1,0 +1,47 @@
+{
+  "prajeethv100@gmail.com": {
+    "user_id": "user_1_1771340394",
+    "email": "prajeethv100@gmail.com",
+    "password_hash": "9d8228736d4796e7d91118c012eac40bc277cf5420cdb7c7ff9df1b8946e2b24",
+    "name": "PRAJEETH V",
+    "phone": "07829229319",
+    "date_of_birth": "2026-02-05",
+    "created_at": "2026-02-17 20:29:54",
+    "role": "patient",
+    "profile": {
+      "gender": "",
+      "address": "",
+      "emergency_contact": ""
+    }
+  },
+  "prajeethv10@gmail.com": {
+    "user_id": "user_2_1771340557",
+    "email": "prajeethv10@gmail.com",
+    "password_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "name": "Prajeeth Valavala",
+    "phone": "07829229319",
+    "date_of_birth": "2026-02-17",
+    "created_at": "2026-02-17 20:32:37",
+    "role": "patient",
+    "profile": {
+      "gender": "",
+      "address": "",
+      "emergency_contact": ""
+    }
+  },
+  "test@gmail.com": {
+    "user_id": "user_3_1771408646",
+    "email": "test@gmail.com",
+    "password_hash": "d73b871b3b5933ab89c1f47145d3913294989c7da4911c5513fc706360539c3a",
+    "name": "Nit",
+    "phone": "701",
+    "date_of_birth": "2026-02-04",
+    "created_at": "2026-02-18 15:27:26",
+    "role": "patient",
+    "profile": {
+      "gender": "",
+      "address": "",
+      "emergency_contact": ""
+    }
+  }
+}

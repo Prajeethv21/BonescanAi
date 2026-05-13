@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading - BoneScan AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/loading.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/target-cursor.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+  <div class="loading-container">
+    <!-- Shuffle Text Animation -->
+    <div class="shuffle-wrapper">
+      <h1 class="shuffle-text" id="shuffleText">BONESCAN AI</h1>
+    </div>
+
+    <!-- Loading Progress Bar -->
+    <div class="loading-bar-container">
+      <div class="loading-bar" id="loadingBar"></div>
+    </div>
+    <p class="loading-message" id="loadingMessage">Initializing System...</p>
+
+    <!-- Count Up Animation (Bottom Right) -->
+    <div class="countup-wrapper">
+      <span class="countup-text" id="countUp">0</span>
+      <span class="countup-percent">%</span>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{{ url_for('static', filename='js/target-cursor.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/loading.js') }}"></script>
+</body>
+</html>

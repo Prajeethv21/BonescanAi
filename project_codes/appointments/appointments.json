@@ -1,0 +1,18 @@
+[
+  {
+    "appointment_id": "APT00011771405936",
+    "user_id": "user_2_1771340557",
+    "doctor_id": "doc1",
+    "doctor_name": "Dr. Rajesh Kumar",
+    "doctor_specialization": "Orthopedic Oncologist",
+    "hospital": "Tata Memorial Hospital, Mumbai",
+    "date": "2026-02-19",
+    "time": "15:00",
+    "patient_name": "Prajeeth Valavala",
+    "phone": "07829229319",
+    "reason": "",
+    "status": "cancelled",
+    "booked_at": "2026-02-18 14:42:16",
+    "cancelled_at": "2026-02-19 01:55:13"
+  }
+]
